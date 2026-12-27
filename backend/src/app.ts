@@ -2,6 +2,7 @@ import express from 'express'
 import helmet from 'helmet'
 import { errorHandler, notFoundHandler } from './middleware/error-handler.ts'
 import { helloRouter } from './routes/hello-world.ts'
+import { typicode } from './routes/typicode.ts'
 
 export const app = express()
 
@@ -13,6 +14,8 @@ app.get('/api/health', (_req, res) => {
 })
 
 app.use('/api/hello-world', helloRouter)
+
+app.use('/api/typico', typicode)
 
 // Must stay last: they handle whatever the routes above did not.
 app.use(notFoundHandler)
