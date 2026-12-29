@@ -11,6 +11,9 @@
   ],
   "scripts": {
     "dev": "concurrently -k -n backend,frontend -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "db:start": "LC_ALL=en_US.UTF-8 /opt/homebrew/opt/postgresql@19/bin/pg_ctl -D /opt/homebrew/var/postgresql@19 -l /opt/homebrew/var/log/postgresql@19.log start",
+    "db:stop": "/opt/homebrew/opt/postgresql@19/bin/pg_ctl -D /opt/homebrew/var/postgresql@19 stop -m fast",
+    "db:status": "/opt/homebrew/opt/postgresql@19/bin/pg_ctl -D /opt/homebrew/var/postgresql@19 status || true",
     "build": "npm run build --workspaces",
     "lint": "npm run lint --workspaces",
     "typecheck": "npm run typecheck --workspaces"
